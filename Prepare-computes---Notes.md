@@ -14,3 +14,12 @@ mkdir /opt/cmd_agent/
 cp load-runner/cpu-monit.sh /root/
 
 screen -d -S cmd_agent -m /usr/bin/python2.7 /opt/cmd_agent/command_agent.py
+
+
+
+
+echo "200 mgmt" >>/etc/iproute2/rt_tables 
+
+ip rule add to 10.87.29.144/28 lookup mgmt 
+
+ip route add default via 10.87.29.177 table mgmt 
