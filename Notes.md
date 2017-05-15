@@ -1,10 +1,16 @@
 yum install screen git gcc gcc-c++ python-devel python-setuptools libxml2-devel libxslt-devel
+
 curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"
+
 python get-pip.py
+
 pip install netaddr python-keystoneclient python-neutronclient python-novaclient pyzmq PyYAML pbr six prettytable argparse oslo.config
+
 echo "screen -d -S cmd_agent -m /usr/bin/python2.7 /opt/cmd_agent/command_agent.py" >> /etc/rc.local 
+
 git clone 
 mkdir /opt/cmd_agent/
+
 cp load-runner/cpu-monit.sh /root/
 
 screen -d -S cmd_agent -m /usr/bin/python2.7 /opt/cmd_agent/command_agent.py
