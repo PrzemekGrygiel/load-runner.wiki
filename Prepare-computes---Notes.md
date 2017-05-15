@@ -23,3 +23,6 @@ echo "200 mgmt" >>/etc/iproute2/rt_tables
 ip rule add to 10.87.29.144/28 lookup mgmt 
 
 ip route add default via 10.87.29.177 table mgmt 
+
+
+ iptables -I INPUT -p tcp -m multiport --dports 5500,5501  -j ACCEPT
