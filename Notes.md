@@ -8,7 +8,7 @@ pip install netaddr python-keystoneclient python-neutronclient python-novaclient
 
 echo "screen -d -S cmd_agent -m /usr/bin/python2.7 /opt/cmd_agent/command_agent.py" >> /etc/rc.local 
 
-git clone 
+git clone https://github.com/PrzemekGrygiel/load-runner.git
 mkdir /opt/cmd_agent/
 
 cp load-runner/cpu-monit.sh /root/
